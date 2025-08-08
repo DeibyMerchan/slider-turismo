@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Landing SwiperJS</title>
+
+    <!-- SwiperJS CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<section style="
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1c2e40, #3a6351);
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+">
+    Esta es una sección de prueba que ocupa el 100% de la altura de la pantalla
+</section>
+<section class="descubre" id="descubre">
+    <div class="overlay-decor">
+        <img src="descubre-capa1.png" class="decor decor-cap1 oculto" alt="">
+        <img src="descubre-capa2.png" class="decor decor-cap2 oculto" alt="">
+        <img src="descubre-capa3.png" class="decor decor-cap3 oculto" alt="">
+        <img src="descubre-capa4.png" class="decor decor-cap4 oculto" alt="">
+    </div>
+<div class="container">
+    <!-- Side infos -->
+    <div class="side-info">
+        <span>Viotá Turismo</span>
+        <h2>Tu Plan Perfecto</h2>
+        <hr />
+        <p>
+            Explora cascadas, senderos ecológicos y vive la aventura entre montañas. Disfruta la gastronomía, el café de origen y paisajes inolvidables. Viotá es el destino que lo tiene todo.
+        </p>
+        <a href="#">Descubre más</a>
+    </div>
+
+    <!-- Swiper slider -->
+    <div class="swiper">
+        <div class="swiper-wrapper">
+
+            <div class="swiper-slide slide-one" style="position: relative; overflow: hidden; border-radius: 16px;">
+                <img
+                        class="slide-bg"
+                        loading="lazy"
+                        src="imagen1.jpg"
+                        alt="Alojamiento en Viotá"
+                />
+                <section class="card">
+                    <h3>
+                        Encuentra tu alojamiento<br>
+                        ideal en Viotá
+                    </h3>
+                    <p>
+                        Desde acogedoras cabañas y fincas con piscina,<br>
+                        hasta lujosas villas en medio de la naturaleza.<br>
+                        El descanso que buscas, con el paisaje que sueñas.
+                    </p>
+                    <a href="#"
+                       class="btn-cta"
+                       data-target-path="/sitios"
+                       data-filters='{"category":"alojamiento","tags":["cabaña","finca","villa"],"minRating":4}'>
+                        Descubre dónde hospedarte
+                    </a>
+                </section>
+            </div>
+
+            <div class="swiper-slide slide-two" style="position: relative; overflow: hidden; border-radius: 16px;">
+                <img
+                        class="slide-bg"
+                        loading="lazy"
+                        src="imagen2.jpg"
+                        alt="Experiencia cafetera en Viotá"
+                />
+                <section class="card">
+                    <h3>
+                        Vive la auténtica<br>
+                        experiencia cafetera
+                    </h3>
+                    <p>
+                        Camina entre cafetales y conversa con caficultores.<br>
+                        Degusta el mejor café artesanal de Viotá,<br>
+                        recién tostado para ti.
+                    </p>
+                    <a href="#"
+                       class="btn-cta"
+                       data-target-path="/sitios"
+                       data-filters='{"category":"experiencias","tags":["cafe","tour","cata"],"minRating":4}'>
+                        Explora rutas cafeteras
+                    </a>
+                </section>
+            </div>
+
+            <div class="swiper-slide slide-three" style="position: relative; overflow: hidden; border-radius: 16px;">
+                <img
+                        class="slide-bg"
+                        loading="lazy"
+                        src="imagen3.jpg"
+                        alt="Naturaleza en Viotá"
+                />
+                <section class="card">
+                    <h3>
+                        Explora la naturaleza<br>
+                        como nunca antes
+                    </h3>
+                    <p>
+                        Caminatas ecológicas y ríos cristalinos,<br>
+                        con el clima perfecto para actividades al aire libre:<br>
+                        senderismo, ciclismo y cuatrimotos.
+                    </p>
+                    <a href="#"
+                       class="btn-cta"
+                       data-target-path="/sitios"
+                       data-filters='{"category":"actividades","tags":["senderismo","ciclismo","cuatrimotos"]}'>
+                        Planifica tu aventura
+                    </a>
+                </section>
+            </div>
+
+            <div class="swiper-slide slide-four" style="position: relative; overflow: hidden; border-radius: 16px;">
+                <img
+                        class="slide-bg"
+                        loading="lazy"
+                        src="imagen4.jpg"
+                        alt="Fiestas y tradiciones en Viotá"
+                />
+                <section class="card">
+                    <h3>
+                        Únete a las fiestas<br>
+                        y tradiciones de Viotá
+                    </h3>
+                    <p>
+                        Celebra con nosotros: Semana Santa y cumpleaños del municipio.<br>
+                        Vive las ferias de San Pedro con música y color,<br>
+                        y disfruta el sabor en cada calle.
+                    </p>
+                    <a href="#"
+                       class="btn-cta"
+                       data-target-path="/sitios"
+                       data-filters='{"category":"eventos","tags":["fiestas","tradicion"]}'>
+                        Ver calendario de eventos
+                    </a>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    </div>
+</div>
+</section>
+<section style="
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1c2e40, #3a6351);
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+">
+    Esta es una sección de prueba que ocupa el 100% de la altura de la pantalla
+</section>
+<!-- SwiperJS Script -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- Script personalizado -->
+<script src="script.js"></script>
+</body>
+</html>
+
+</html>

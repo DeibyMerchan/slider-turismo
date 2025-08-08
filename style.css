@@ -1,0 +1,501 @@
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Roboto:wght@300;400;500;900&display=swap");
+
+/* General CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Open Sans", sans-serif;
+
+}
+.descubre{
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to bottom right, #f8f8f8, #d1d1d1); /* Blanco a gris elegante */
+    background-blend-mode: multiply;
+    backdrop-filter: saturate(60%);
+    -webkit-backdrop-filter: saturate(60%);
+    z-index: 0;
+}
+
+.descubre::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0) 50%,
+            rgba(0, 0, 0, 0.03) 75%,  /* Sombras sutiles */
+            rgba(0, 0, 0, 0.06) 100%
+    );
+    mix-blend-mode: multiply;
+}
+
+/* Custom CSS */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    column-gap: 40px;
+    padding: 10px 5%;
+    margin: 0 auto;
+}
+
+.container .side-info {
+    margin: 30px 12px;
+    width: 33%;
+}
+
+.container .side-info span {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 16px;
+    color: #717171;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+}
+
+.container .side-info h2 {
+    text-transform: capitalize;
+    letter-spacing: 0.8px;
+    font-family: "Roboto", sans-serif;
+    font-weight: 900;
+    font-size: 65px;
+    background-color: #3a6351;
+    background-image: linear-gradient(45deg, #3a6351, #a8c3a0);
+    background-size: 100%;
+    background-repeat: repeat;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-text-fill-color: transparent;
+    text-shadow: 0px 5px 6px rgba(0, 0, 0, 0.2); /* profundidad cinematográfica */
+}
+
+.container .side-info hr {
+    display: block;
+    background-color: #3a6351;
+    height: 4px;
+    width: 100%;
+    margin: 18px 0;
+    border: none;
+
+}
+
+.container a {
+    display: inline-block;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #fff;
+    background: linear-gradient(45deg, #3a6351, #a8c3a0);
+    border-radius: 50px;
+    padding: 10px 24px;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    border: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.container a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(45deg, #2e4d42, #94b589);
+}
+
+.container .swiper {
+    width: 100%;
+    padding: 40px; /* o más, según necesites */
+    margin: -40px;
+}
+
+.swiper-pagination-bullet,
+.swiper-pagination-bullet-active {
+    background: #fff;
+}
+
+.swiper-pagination {
+    bottom: 10px !important;
+}
+/* contenedor slide */
+.swiper-slide {
+    position: relative; /* necesario para overlay */
+    width: clamp(100px, 18vw, 150px); /* Más estrecha para aspecto más vertical */
+    height: clamp(450px, 45vw, 590px); /* Altura se mantiene igual */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* overlay degradado para garantizar contraste del texto sobre imagen */
+.swiper-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 75%);
+    z-index: 1;
+    border-radius: 10px;
+}
+
+/* bloque de contenido (asegura que el texto quede encima del overlay) */
+.swiper-slide .card {
+    position: relative;
+    z-index: 2;
+    padding: 14px 16px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+/* Título */
+/* ====== TÍTULO ====== */
+/* ====== TITULAR ====== */
+.swiper-slide h3 {
+    color: #fff;
+    font-family: "Roboto", sans-serif;
+    font-weight: 600;
+    font-size: 16px; /* ideal para tarjetas */
+    line-height: 1.3;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Barra decorativa bajo el título */
+.swiper-slide h3::after {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 4px;
+    border-radius: 3px;
+    margin-top: 6px;
+    background: linear-gradient(90deg, #6a7f6b, #b9c8b5); /* tonos más suaves */
+    box-shadow: 0 2px 6px rgba(58, 99, 81, 0.15);
+}
+
+/* ====== PÁRRAFO ====== */
+.swiper-slide p {
+    color: #e5e5e5;
+    font-family: "Roboto", sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 8px 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+/* ====== METADATA (opcional) ====== */
+.card-meta {
+    color: #dfeee0;
+    font-size: 12px;
+    font-weight: 500;
+    opacity: 0.95;
+    margin-bottom: 10px;
+}
+
+/* ====== BOTÓN CTA ====== */
+section.card .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px !important;
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+            /* Verde suave */
+
+    background: #4f5f50;       /* Fondo verde */
+    color: #fff;               /* Letras blancas */
+    border-color: #3e4b3d; /* Borde verde */
+    border-radius: 20px;
+    box-shadow: none;          /* Sin sombra normal */
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+section.card .btn-cta:hover {
+    background: #fff;           /* Fondo blanco */
+    color: #4f5f50;
+    border: 2px solid #4f5f50;      /* Borde más oscuro */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(79, 95, 80, 0.6); /* Sombra verde suave */
+}
+
+/* Sin barra decorativa */
+section.card .btn-cta::before {
+    content: none;
+}
+/* ====== VISIBILIDAD ====== */
+.swiper-slide div {
+    display: none;
+    opacity: 0;
+}
+.swiper-slide-active div {
+    display: block;
+    opacity: 1;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 1024px) {
+    .swiper-slide h3 { font-size: 15px; }
+    .swiper-slide p { font-size: 13px; -webkit-line-clamp: 3; }
+    .btn-cta { font-size: 11px; padding: 6px 10px !important; }
+}
+
+@media (max-width: 480px) {
+    .swiper-slide h3 { font-size: 14px; }
+    .swiper-slide p { font-size: 12px; -webkit-line-clamp: 2; }
+    .btn-cta { font-size: 10px; padding: 5px 8px !important; }
+}
+.slide-bg {
+    position: absolute;
+    inset: 0;              /* top:0; right:0; bottom:0; left:0; */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* equivalente a background-size: cover */
+    object-position: center; /* equivalente a background-position: center */
+    filter: brightness(0.89) saturate(1.1); /* simula el efecto del degradado oscuro */
+    border-radius: 16px;    /* mismo radio que la slide */
+    z-index: -1;            /* para que quede detrás del contenido */
+    pointer-events: none;   /* que la imagen no interfiera con clics */
+    user-select: none;      /* no permita selección */
+    transition: filter 0.3s ease;
+}
+
+.slide-one,
+.slide-two,
+.slide-three,
+.slide-four {
+    box-shadow:
+            0 13px 25px rgba(0, 0, 0, 0.78),  /* sombra base cinematográfica */
+            0 10px 20px rgba(0, 0, 0, 0.12),  /* capa media */
+            0 0 0 1px rgba(255, 255, 255, 0.04); /* borde tenue blanco para definición */
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative; /* necesario para posicionar la imagen absoluta */
+}
+.swiper-pagination-bullet {
+    background-color: #888;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    margin-top: 20px; /* ajusta según necesidad */
+    position: relative; /* asegúrate que no esté en posición absoluta */
+    text-align: center;
+    z-index: 10;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    padding: 8px;
+}
+
+.swiper-pagination-bullet-active {
+    background-color: #000;
+    opacity: 1;
+}
+/* Responsive Design */
+@media (min-width: 800px) {
+    .container {
+        display: flex;
+        align-items: center;
+    }
+
+    .container .side-info {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .container .side-info h1 {
+        font-size: 46px;
+    }
+
+    .container .side-info p {
+        font-size: 14px;
+    }
+}
+.overlay-decor {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%; /* Cambiar de 100% a auto para que el ancho se ajuste al alto */
+    object-fit: cover; /* Asegura que la imagen no se recorte y mantenga proporción */
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+.decor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la imagen sin distorsión */
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+
+.decor.oculto {
+    opacity: 0;
+    transform: translateY(100px);
+}
+
+/* Capa 1 */
+.decor-cap1.animada {
+    animation: bigToFit 1.2s ease-out 0.2s forwards;
+}
+/* Capa 2 */
+.decor-cap2.animada {
+    animation: popAggressive 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards;
+}
+/* Capa 3 */
+.decor-cap3.animada {
+    animation: fastSlideUp 0.6s ease-out 0.6s forwards;
+}
+/* Capa 4 */
+.decor-cap4.animada {
+    animation: bounceIn 1.2s ease-out 0.8s forwards;
+}
+
+/* Keyframes */
+@keyframes bigToFit {
+    0% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+@keyframes popAggressive {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+@keyframes fastSlideUp {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+@keyframes bounceIn {
+    0% {
+        transform: translateY(200px);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(-20px);
+        opacity: 1;
+    }
+    80% {
+        transform: translateY(10px);
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+/* Salida: reversa de cada entrada */
+@keyframes bigToFitOut {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+@keyframes popAggressiveOut {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    40% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+}
+@keyframes fastSlideUpOut {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+}
+@keyframes bounceInOut {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    20% {
+        transform: translateY(10px);
+    }
+    40% {
+        transform: translateY(-20px);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(200px);
+        opacity: 0;
+    }
+}
+
+/* Cuando salga de pantalla */
+.decor-cap1.salida {
+    animation: bigToFitOut 1.2s ease-out forwards;
+}
+.decor-cap2.salida {
+    animation: popAggressiveOut 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.decor-cap3.salida {
+    animation: fastSlideUpOut 0.6s ease-out forwards;
+}
+.decor-cap4.salida {
+    animation: bounceInOut 1.2s ease-out forwards;
+}
